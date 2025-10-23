@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e6ed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #1a1f3a;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .header p {
+            color: #8b92a8;
+            font-size: 1.1em;
+        }
+
+        .status-bar {
+            background: #151b33;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #1a1f3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff4757;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.active {
+            background: #2ecc71;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #151b33;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #1a1f3a;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .card h2 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8b92a8;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0a0e27;
+            border: 1px solid #1a1f3a;
+            border-radius: 8px;
+            color: #e0e6ed;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #4a5568;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: #0a0e27;
+        }
+
+        .btn-primary:hover {
+            background: #00b8e6;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ee5a6f;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-warning {
+            background: #ffa502;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ff8c00;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 165, 2, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .message.error {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid #ff4757;
+            color: #ff4757;
+        }
+
+        .message.info {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+        }
+
+        .balance-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .balance-item {
+            background: #0a0e27;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #1a1f3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance-item:hover {
+            border-color: #00d4ff;
+        }
+
+        .balance-label {
+            color: #8b92a8;
+            font-size: 0.9em;
+        }
+
+        .balance-value {
+            color: #00d4ff;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .price-display {
+            background: #0a0e27;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #1a1f3a;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .price-value {
+            font-size: 2em;
+            color: #00d4ff;
+            font-weight: 700;
+        }
+
+        .orders-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .order-item {
+            background: #0a0e27;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #1a1f3a;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .order-item:hover {
+            border-color: #00d4ff;
+            transform: translateX(5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-symbol {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .order-side {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .order-side.buy {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .order-side.sell {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            color: #8b92a8;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            color: #8b92a8;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #1a1f3a;
+            border-top: 3px solid #00d4ff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1a1f3a;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #8b92a8;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab:hover {
+            color: #00d4ff;
+        }
+
+        .tab.active {
+            color: #00d4ff;
+            border-bottom-color: #00d4ff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e27;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a1f3a;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Crypto Trading Bot</h1>
+            <p>Binance Futures Testnet Trading Interface</p>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span id="currentTime"></span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Initialize Card -->
+            <div class="card">
+                <h2>🔐 Initialize Bot</h2>
+             <div class="form-group">
+    <label>API Key</label>
+    <input type="text" id="apiKey" placeholder="Enter your API key" 
+           value="sZU8MFl0EsmffpDQM4zuUIiicAD9yQ7vvrJvR9wkYblgtAJDDailcsZwkvK90UQY">
+</div>
+<div class="form-group">
+    <label>API Secret</label>
+    <input type="password" id="apiSecret" placeholder="Enter your API secret" 
+           value="7kWjxOFTIHrDUju4VoLDCAP93c3zWFhG3799SEBxUTg88NcBESY9WHjob7xChRXz">
+</div>
+                <button class="btn btn-primary" onclick="initializeBot()">Initialize Bot</button>
+                <div id="initMessage"></div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="card">
+                <h2>💰 Account Balance</h2>
+                <button class="btn btn-primary" onclick="getBalance()">Refresh Balance</button>
+                <div id="balanceContainer" class="balance-grid"></div>
+            </div>
+
+            <!-- Price Checker -->
+            <div class="card">
+                <h2>📊 Price Checker</h2>
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="priceSymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="getPrice()">Get Price</button>
+                <div id="priceDisplay"></div>
+            </div>
+        </div>
+
+        <!-- Trading Section -->
+        <div class="card" style="margin-bottom: 30px;">
+            <h2>📈 Place Orders</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('market')">Market Order</button>
+                <button class="tab" onclick="switchTab('limit')">Limit Order</button>
+                <button class="tab" onclick="switchTab('stopLimit')">Stop-Limit</button>
+                <button class="tab" onclick="switchTab('twap')">TWAP</button>
+            </div>
+
+            <!-- Market Order Tab -->
+            <div id="marketTab" class="tab-content active">
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="marketSymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="marketQuantity" placeholder="0.001" step="0.001">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="placeMarketOrder('BUY')">Buy</button>
+                    <button class="btn btn-danger" onclick="placeMarketOrder('SELL')">Sell</button>
+                </div>
+                <div id="marketMessage"></div>
+            </div>
+
+            <!-- Limit Order Tab -->
+            <div id="limitTab" class="tab-content">
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="limitSymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="limitQuantity" placeholder="0.001" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" id="limitPrice" placeholder="50000" step="0.01">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="placeLimitOrder('BUY')">Buy Limit</button>
+                    <button class="btn btn-danger" onclick="placeLimitOrder('SELL')">Sell Limit</button>
+                </div>
+                <div id="limitMessage"></div>
+            </div>
+
+            <!-- Stop-Limit Tab -->
+            <div id="stopLimitTab" class="tab-content">
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="stopSymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="stopQuantity" placeholder="0.001" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label>Stop Price</label>
+                    <input type="number" id="stopPrice" placeholder="48000" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Limit Price</label>
+                    <input type="number" id="stopLimitPrice" placeholder="47900" step="0.01">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="placeStopLimitOrder('BUY')">Buy Stop-Limit</button>
+                    <button class="btn btn-danger" onclick="placeStopLimitOrder('SELL')">Sell Stop-Limit</button>
+                </div>
+                <div id="stopLimitMessage"></div>
+            </div>
+
+            <!-- TWAP Tab -->
+            <div id="twapTab" class="tab-content">
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="twapSymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Total Quantity</label>
+                    <input type="number" id="twapQuantity" placeholder="0.01" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label>Intervals</label>
+                    <input type="number" id="twapIntervals" placeholder="5" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Duration (seconds)</label>
+                    <input type="number" id="twapDuration" placeholder="300" value="300">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="placeTWAPOrder('BUY')">Buy TWAP</button>
+                    <button class="btn btn-danger" onclick="placeTWAPOrder('SELL')">Sell TWAP</button>
+                </div>
+                <div id="twapMessage"></div>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="grid">
+            <div class="card">
+                <h2>📋 Open Orders</h2>
+                <button class="btn btn-primary" onclick="getOpenOrders()">Refresh Orders</button>
+                <div id="openOrdersContainer" class="orders-container"></div>
+            </div>
+
+            <div class="card">
+                <h2>📜 Order History</h2>
+                <div class="form-group">
+                    <label>Symbol</label>
+                    <select id="historySymbol">
+                        <option value="BTCUSDT">BTC/USDT</option>
+                        <option value="ETHUSDT">ETH/USDT</option>
+                        <option value="BNBUSDT">BNB/USDT</option>
+                        <option value="ADAUSDT">ADA/USDT</option>
+                        <option value="DOGEUSDT">DOGE/USDT</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="getOrderHistory()">Load History</button>
+                <div id="historyContainer" class="orders-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let botInitialized = false;
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Tab switching
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Initialize Bot
+        async function initializeBot() {
+            const apiKey = document.getElementById('apiKey').value;
+            const apiSecret = document.getElementById('apiSecret').value;
+            const messageDiv = document.getElementById('initMessage');
+
+            if (!apiKey || !apiSecret) {
+                showMessage(messageDiv, 'Please enter both API key and secret', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/initialize', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({api_key: apiKey, api_secret: apiSecret})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    botInitialized = true;
+                    document.getElementById('statusDot').classList.add('active');
+                    document.getElementById('statusText').textContent = 'Connected';
+                    showMessage(messageDiv, data.message, 'success');
+                } else {
+                    showMessage(messageDiv, data.error, 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'Connection failed: ' + error.message, 'error');
+            }
+        }
+
+        // Get Balance
+        async function getBalance() {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const container = document.getElementById('balanceContainer');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch('/api/balance');
+                const data = await response.json();
+
+                if (data.success) {
+                    container.innerHTML = '';
+                    data.balance.forEach(item => {
+                        if (parseFloat(item.balance) > 0) {
+                            container.innerHTML += `
+                                <div class="balance-item">
+                                    <span class="balance-label">${item.asset}</span>
+                                    <span class="balance-value">${parseFloat(item.balance).toFixed(4)}</span>
+                                </div>
+                            `;
+                        }
+                    });
+                } else {
+                    container.innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="message error">Failed to fetch balance</div>`;
+            }
+        }
+
+        // Get Price
+        async function getPrice() {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('priceSymbol').value;
+            const display = document.getElementById('priceDisplay');
+            display.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch(`/api/price/${symbol}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    display.innerHTML = `
+                        <div class="price-display">
+                            <div class="balance-label">${symbol}</div>
+                            <div class="price-value">${parseFloat(data.price).toLocaleString()}</div>
+                        </div>
+                    `;
+                } else {
+                    display.innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+            } catch (error) {
+                display.innerHTML = `<div class="message error">Failed to fetch price</div>`;
+            }
+        }
+
+        // Place Market Order
+        async function placeMarketOrder(side) {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('marketSymbol').value;
+            const quantity = document.getElementById('marketQuantity').value;
+            const messageDiv = document.getElementById('marketMessage');
+
+            if (!quantity || parseFloat(quantity) <= 0) {
+                showMessage(messageDiv, 'Please enter a valid quantity', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/order/market', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symbol, side, quantity})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(messageDiv, data.message, 'success');
+                    document.getElementById('marketQuantity').value = '';
+                } else {
+                    showMessage(messageDiv, data.error, 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'Order failed: ' + error.message, 'error');
+            }
+        }
+
+        // Place Limit Order
+        async function placeLimitOrder(side) {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('limitSymbol').value;
+            const quantity = document.getElementById('limitQuantity').value;
+            const price = document.getElementById('limitPrice').value;
+            const messageDiv = document.getElementById('limitMessage');
+
+            if (!quantity || !price) {
+                showMessage(messageDiv, 'Please enter quantity and price', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/order/limit', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symbol, side, quantity, price})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(messageDiv, data.message, 'success');
+                    document.getElementById('limitQuantity').value = '';
+                    document.getElementById('limitPrice').value = '';
+                } else {
+                    showMessage(messageDiv, data.error, 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'Order failed: ' + error.message, 'error');
+            }
+        }
+
+        // Place Stop-Limit Order
+        async function placeStopLimitOrder(side) {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('stopSymbol').value;
+            const quantity = document.getElementById('stopQuantity').value;
+            const stopPrice = document.getElementById('stopPrice').value;
+            const price = document.getElementById('stopLimitPrice').value;
+            const messageDiv = document.getElementById('stopLimitMessage');
+
+            if (!quantity || !stopPrice || !price) {
+                showMessage(messageDiv, 'Please enter all required fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/order/stop-limit', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symbol, side, quantity, price, stop_price: stopPrice})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(messageDiv, data.message, 'success');
+                    document.getElementById('stopQuantity').value = '';
+                    document.getElementById('stopPrice').value = '';
+                    document.getElementById('stopLimitPrice').value = '';
+                } else {
+                    showMessage(messageDiv, data.error, 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'Order failed: ' + error.message, 'error');
+            }
+        }
+
+        // Place TWAP Order
+        async function placeTWAPOrder(side) {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('twapSymbol').value;
+            const quantity = document.getElementById('twapQuantity').value;
+            const intervals = document.getElementById('twapIntervals').value;
+            const duration = document.getElementById('twapDuration').value;
+            const messageDiv = document.getElementById('twapMessage');
+
+            if (!quantity || !intervals || !duration) {
+                showMessage(messageDiv, 'Please enter all fields', 'error');
+                return;
+            }
+
+            showMessage(messageDiv, 'Executing TWAP order...', 'info');
+
+            try {
+                const response = await fetch('/api/order/twap', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symbol, side, quantity, intervals, duration})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(messageDiv, data.message, 'success');
+                } else {
+                    showMessage(messageDiv, data.error, 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'TWAP order failed: ' + error.message, 'error');
+            }
+        }
+
+        // Get Open Orders
+        async function getOpenOrders() {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const container = document.getElementById('openOrdersContainer');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch('/api/orders/open');
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.orders.length === 0) {
+                        container.innerHTML = '<div class="message info">No open orders</div>';
+                    } else {
+                        container.innerHTML = '';
+                        data.orders.forEach(order => {
+                            container.innerHTML += createOrderCard(order, true);
+                        });
+                    }
+                } else {
+                    container.innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="message error">Failed to fetch orders</div>`;
+            }
+        }
+
+        // Get Order History
+        async function getOrderHistory() {
+            if (!botInitialized) {
+                alert('Please initialize the bot first');
+                return;
+            }
+
+            const symbol = document.getElementById('historySymbol').value;
+            const container = document.getElementById('historyContainer');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch(`/api/orders/history?symbol=${symbol}&limit=10`);
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.orders.length === 0) {
+                        container.innerHTML = '<div class="message info">No order history</div>';
+                    } else {
+                        container.innerHTML = '';
+                        data.orders.forEach(order => {
+                            container.innerHTML += createOrderCard(order, false);
+                        });
+                    }
+                } else {
+                    container.innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="message error">Failed to fetch history</div>`;
+            }
+        }
+
+        // Cancel Order
+        async function cancelOrder(symbol, orderId) {
+            if (!confirm('Are you sure you want to cancel this order?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/order/cancel', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symbol, order_id: orderId})
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Order cancelled successfully');
+                    getOpenOrders();
+                } else {
+                    alert('Failed to cancel order: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error cancelling order: ' + error.message);
+            }
+        }
+
+        // Helper Functions
+        function createOrderCard(order, showCancel) {
+            const side = order.side.toLowerCase();
+            const status = order.status || 'UNKNOWN';
+            
+            return `
+                <div class="order-item">
+                    <div class="order-header">
+                        <span class="order-symbol">${order.symbol}</span>
+                        <span class="order-side ${side}">${order.side}</span>
+                    </div>
+                    <div class="order-details">
+                        <div>Type: ${order.type}</div>
+                        <div>Status: ${status}</div>
+                        <div>Quantity: ${order.origQty || order.quantity}</div>
+                        <div>Price: ${order.price || 'Market'}</div>
+                    </div>
+                    ${showCancel ? `<button class="btn btn-warning" style="margin-top: 10px;" onclick="cancelOrder('${order.symbol}', '${order.orderId}')">Cancel</button>` : ''}
+                </div>
+            `;
+        }
+
+        function showMessage(element, message, type) {
+            element.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => {
+                element.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

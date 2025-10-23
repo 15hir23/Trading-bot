@@ -1,0 +1,73 @@
+2025-10-23 18:53:34,811 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.124:5000
+2025-10-23 18:53:34,811 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-23 18:53:35,253 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-10-23 18:53:39,448 - werkzeug - WARNING -  * Debugger is active!
+2025-10-23 18:53:39,526 - werkzeug - INFO -  * Debugger PIN: 120-880-193
+2025-10-23 18:54:34,232 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:54:34] "GET / HTTP/1.1" 200 -
+2025-10-23 18:54:34,649 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:54:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-23 18:54:55,823 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:54:55,823 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:54:55,823 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:54:55] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:55:14,982 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:55:14] "GET /api/price/BNBUSDT HTTP/1.1" 200 -
+2025-10-23 18:56:02,763 - trading_bot - INFO - Placing market order: BUY 2.0 BTCUSDT
+2025-10-23 18:56:03,308 - trading_bot - ERROR - Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:56:03,308 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:56:03] "POST /api/order/market HTTP/1.1" 200 -
+2025-10-23 18:56:09,237 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:56:09,237 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:56:09,237 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:56:09] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:56:12,106 - trading_bot - INFO - Placing market order: BUY 2.0 BTCUSDT
+2025-10-23 18:56:14,366 - trading_bot - INFO - Placing market order: BUY 2.0 BTCUSDT
+2025-10-23 18:56:27,465 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.124:5000
+2025-10-23 18:56:27,465 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-23 18:56:27,476 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-10-23 18:56:30,095 - werkzeug - WARNING -  * Debugger is active!
+2025-10-23 18:56:30,112 - werkzeug - INFO -  * Debugger PIN: 120-880-193
+2025-10-23 18:56:38,655 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:56:38] "GET / HTTP/1.1" 200 -
+2025-10-23 18:56:42,491 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:56:42,491 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:56:42,491 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:56:42] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:56:50,926 - trading_bot - ERROR - Binance API error getting balance: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:56:50,926 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:56:50] "GET /api/balance HTTP/1.1" 200 -
+2025-10-23 18:57:03,724 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:57:03] "GET /api/price/BTCUSDT HTTP/1.1" 200 -
+2025-10-23 18:57:08,690 - trading_bot - INFO - Placing market order: BUY 25.0 BTCUSDT
+2025-10-23 18:57:09,247 - trading_bot - ERROR - Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:57:09,247 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:57:09] "POST /api/order/market HTTP/1.1" 200 -
+2025-10-23 18:57:12,424 - trading_bot - ERROR - Binance API error getting open orders: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:57:12,427 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:57:12] "GET /api/orders/open HTTP/1.1" 200 -
+2025-10-23 18:58:43,698 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:58:43,702 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:58:43,704 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:58:43] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:58:44,755 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:58:44,759 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:58:44,763 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:58:44] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:58:52,066 - trading_bot - ERROR - Binance API error getting balance: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:58:52,066 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:58:52] "GET /api/balance HTTP/1.1" 200 -
+2025-10-23 18:59:18,375 - trading_bot - INFO - Trading bot initialized successfully
+2025-10-23 18:59:18,380 - __main__ - INFO - Bot initialized via API
+2025-10-23 18:59:18,382 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:59:18] "POST /api/initialize HTTP/1.1" 200 -
+2025-10-23 18:59:24,838 - trading_bot - ERROR - Binance API error getting balance: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2025-10-23 18:59:24,838 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:59:24] "GET /api/balance HTTP/1.1" 200 -
+2025-10-23 18:59:28,206 - trading_bot - ERROR - Error getting order history: APIError(code=-2015): Invalid API-key, IP, or permissions for action, request ip: 49.37.111.28
+2025-10-23 18:59:28,208 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 18:59:28] "GET /api/orders/history?symbol=BTCUSDT&limit=10 HTTP/1.1" 200 -
+2025-10-23 22:31:16,167 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.124:5000
+2025-10-23 22:31:16,168 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-23 22:31:16,383 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-10-23 22:31:19,834 - werkzeug - WARNING -  * Debugger is active!
+2025-10-23 22:31:19,878 - werkzeug - INFO -  * Debugger PIN: 120-880-193
+2025-10-23 22:31:25,051 - werkzeug - INFO -  * Detected change in 'C:\\Users\\hirch\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\jinja2\\loaders.py', reloading
+2025-10-23 22:31:25,130 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 22:31:25] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-10-23 22:31:25,465 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-10-23 22:31:29,190 - werkzeug - WARNING -  * Debugger is active!
+2025-10-23 22:31:29,229 - werkzeug - INFO -  * Debugger PIN: 120-880-193
+2025-10-23 22:31:29,655 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 22:31:29] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-10-23 22:31:34,910 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 22:31:34] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-10-23 22:32:08,270 - werkzeug - INFO - 192.168.29.124 - - [23/Oct/2025 22:32:08] "GET / HTTP/1.1" 200 -
